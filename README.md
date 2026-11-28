@@ -94,6 +94,28 @@ ghosting.
 - Right-click a ghost: Auto Refresh, Refresh, Select Node, Restore Removed
   Parts, Remove Ghost.
 
+### Cameras in the viewport camera list
+
+Solaris only lists the cameras of the node you are looking at. Houdini can pin
+a camera so it stays in the viewport camera menu whatever node you view, and
+Ghost gives that a small window.
+
+1. Select one or more LOP nodes (a Camera LOP, or any node whose output holds
+   cameras, even from a USD layer).
+2. Click **Pin Cameras** on the Ghost shelf, or the camera button at the end of
+   the panel header, after Remove All Ghosts.
+3. The top list shows the cameras found in the selected nodes. Pick some and
+   click **Always Show in Camera List**.
+4. They now appear in the viewport camera menu (USD: /path/to/camera), without
+   wiring or merging anything.
+
+The bottom list holds what is pinned. To drop a camera, select it there and
+click **Remove from Camera List**.
+
+The list is remembered per scene file, in `ghostCameras.json` in your Houdini
+preferences folder, and pinned again when you open the scene. A camera whose
+node was deleted or renamed stays in the list until you remove it.
+
 ## Good to know
 
 - A ghost is a snapshot of the node output, refreshed shortly after the node
@@ -103,5 +125,9 @@ ghosting.
   the .hip.
 - Ghosts are drawn through the viewport overrides of the LOP network, under
   `/__ghost`.
+
+The startup file that pins your cameras again lives in `ghost/python3.13libs`,
+the Python folder of Houdini 22. For another Houdini version, rename it to match
+(for example `python3.11libs`).
 
 Tested on Houdini 22.0.400 only.

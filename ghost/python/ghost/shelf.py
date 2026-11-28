@@ -44,3 +44,8 @@ def ghost_selected():
 def clear():
     core.clear_all()
     hou.ui.setStatusMessage("Ghost: all ghosts removed.")
+
+
+def pin_cameras():
+    from ghost import cameras
+    cameras.open_dialog()

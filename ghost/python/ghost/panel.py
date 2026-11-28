@@ -243,6 +243,7 @@ class GhostPanel(QtWidgets.QWidget):
         header.addStretch(1)
         header.addWidget(_tool_button("BUTTONS_reload", "Refresh All Ghosts", self.refresh_all))
         header.addWidget(_tool_button("BUTTONS_clear", "Remove All Ghosts", self.clear_all))
+        header.addWidget(_tool_button("LOP_camera", "Pin Cameras to the Viewport Camera List", self.pin_cameras))
         main.addLayout(header)
 
         self.tree = QtWidgets.QTreeWidget()
@@ -601,6 +602,10 @@ class GhostPanel(QtWidgets.QWidget):
     def clear_all(self):
         if self._mgr is not None:
             self._mgr.clear()
+
+    def pin_cameras(self):
+        from ghost import cameras
+        cameras.open_dialog()
 
     def _opacity_changed(self, value):
         self.opacity_value.setText("%.2f" % (value / 100.0))
