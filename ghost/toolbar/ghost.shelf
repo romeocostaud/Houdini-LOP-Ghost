@@ -4,7 +4,6 @@
     <memberTool name="ghost_panel"/>
     <memberTool name="ghost_selected"/>
     <memberTool name="ghost_clear"/>
-    <memberTool name="ghost_cameras"/>
   </toolshelf>
 
   <tool name="ghost_panel" label="Ghost" icon="$GHOST/icons/ghost.svg">
@@ -23,11 +22,5 @@ shelf.ghost_selected()]]></script>
     <helpText><![CDATA[Remove all ghosts.]]></helpText>
     <script scriptType="python"><![CDATA[from ghost import shelf
 shelf.clear()]]></script>
-  </tool>
-
-  <tool name="ghost_cameras" label="Pin Cameras" icon="LOP_camera">
-    <helpText><![CDATA[List the cameras in the selected LOP nodes and keep the ones you pick in the viewport camera list, without wiring them in.]]></helpText>
-    <script scriptType="python"><![CDATA[from ghost import shelf
-shelf.pin_cameras()]]></script>
   </tool>
 </shelfDocument>
