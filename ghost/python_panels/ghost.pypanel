@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <interface name="ghost" label="Ghost" icon="$GHOST/icons/ghost.svg" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[
+from ghost import panel
+
+
+def onCreateInterface():
+    return panel.GhostPanel()
+]]></script>
+    <includeInPaneTabMenu menu_position="310" create_separator="false"/>
+    <includeInToolbarMenu menu_position="310" create_separator="false"/>
+    <help><![CDATA[Display other LOP nodes in the viewport without wiring them.]]></help>
+  </interface>
+</pythonPanelDocument>

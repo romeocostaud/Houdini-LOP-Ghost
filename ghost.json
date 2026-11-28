@@ -1,0 +1,7 @@
+{
+    "env": [
+        { "GHOST": "$HOUDINI_PACKAGE_PATH/ghost" },
+        { "PYTHONPATH": { "value": "$GHOST/python", "method": "prepend" } }
+    ],
+    "path": "$GHOST"
+}

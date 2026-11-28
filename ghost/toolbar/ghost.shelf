@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shelfDocument>
+  <toolshelf name="ghost_shelf" label="Ghost">
+    <memberTool name="ghost_panel"/>
+    <memberTool name="ghost_selected"/>
+    <memberTool name="ghost_clear"/>
+  </toolshelf>
+
+  <tool name="ghost_panel" label="Ghost" icon="$GHOST/icons/ghost.svg">
+    <helpText><![CDATA[Open the Ghost panel: show other LOP nodes in the viewport without wiring them.]]></helpText>
+    <script scriptType="python"><![CDATA[from ghost import shelf
+shelf.open_panel()]]></script>
+  </tool>
+
+  <tool name="ghost_selected" label="Ghost Selected Nodes" icon="$GHOST/icons/ghost.svg">
+    <helpText><![CDATA[Ghost the selected LOP nodes.]]></helpText>
+    <script scriptType="python"><![CDATA[from ghost import shelf
+shelf.ghost_selected()]]></script>
+  </tool>
+
+  <tool name="ghost_clear" label="Remove All Ghosts" icon="BUTTONS_clear">
+    <helpText><![CDATA[Remove all ghosts.]]></helpText>
+    <script scriptType="python"><![CDATA[from ghost import shelf
+shelf.clear()]]></script>
+  </tool>
+</shelfDocument>
